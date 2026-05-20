@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Manu 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Crimson+Pro:ital@0;1&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #fdf6ee;
+    --blush: #e8b4b8;
+    --dusty-rose: #c9848a;
+    --deep-wine: #7a3b4a;
+    --gold: #c9a96e;
+    --soft-brown: #8b6355;
+    --charcoal: #2d2020;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--charcoal);
+    font-family: 'Crimson Pro', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--blush);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, background 0.3s;
+    mix-blend-mode: screen;
+  }
+  .cursor-trail {
+    position: fixed;
+    width: 30px; height: 30px;
+    border: 1px solid rgba(232,180,184,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+  }
+
+  /* ── SCENE 1: Intro ── */
+  #scene-intro {
+    position: fixed;
+    inset: 0;
+    background: #0a0506;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .knock-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: rgba(232,180,184,0.0);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    animation: fadeInOut 2s ease 0.5s forwards;
+  }
+  .knock-text-2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: rgba(232,180,184,0.0);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    animation: fadeInOut 2s ease 3s forwards;
+  }
+  .knock-text-3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: rgba(201,169,110,0.0);
+    animation: fadeInStay 1.5s ease 5.5s forwards;
+  }
+
+  @keyframes fadeInOut {
+    0% { color: rgba(232,180,184,0); }
+    30% { color: rgba(232,180,184,0.8); }
+    70% { color: rgba(232,180,184,0.8); }
+    100% { color: rgba(232,180,184,0); }
+  }
+  @keyframes fadeInStay {
+    0% { color: rgba(201,169,110,0); }
+    100% { color: rgba(201,169,110,1); }
+  }
+
+  .intro-skip {
+    position: absolute;
+    bottom: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: rgba(232,180,184,0.3);
+    text-transform: uppercase;
+    cursor: pointer;
+    animation: pulse 2s ease 2s infinite;
+    transition: color 0.3s;
+  }
+  .intro-skip:hover { color: rgba(232,180,184,0.8); }
+  @keyframes pulse { 0%,100%{opacity:0.3} 50%{opacity:0.9} }
+
+  /* ── MAIN CONTENT ── */
+  #main {
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  #main.visible { opacity: 1; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0f0608 0%, #1a0a10 40%, #0d0507 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .film-grain {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: overlay;
+  }
+
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.85) 100%);
+    pointer-events: none;
+  }
+
+  /* Floating petals */
+  .petal {
+    position: absolute;
+    width: 6px; height: 10px;
+    border-radius: 50% 50% 50% 0;
+    background: rgba(232,180,184,0.15);
+    animation: floatPetal linear infinite;
+    pointer-events: none;
+  }
+  @keyframes floatPetal {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Cinematic letterbox */
+  .letterbox-top, .letterbox-bottom {
+    position: fixed;
+    left: 0; right: 0;
+    height: 6vh;
+    background: #000;
+    z-index: 50;
+    pointer-events: none;
+  }
+  .letterbox-top { top: 0; }
+  .letterbox-bottom { bottom: 0; }
+
+  .hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    padding: 2rem;
+  }
+
+  .from-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    animation: riseIn 1s ease 0.3s forwards;
+  }
+
+  .main-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(4rem, 16vw, 10rem);
+    color: var(--cream);
+    line-height: 0.9;
+    opacity: 0;
+    animation: riseIn 1.2s ease 0.6s forwards;
+    text-shadow: 0 0 60px rgba(232,180,184,0.3), 0 0 120px rgba(201,169,110,0.1);
+    position: relative;
+  }
+
+  .main-name::after {
+    content: 'Manu';
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,169,110,0.2);
+    transform: translate(3px, 3px);
+  }
+
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    color: var(--blush);
+    opacity: 0;
+    animation: riseIn 1s ease 1s forwards;
+    margin-top: 0.5rem;
+  }
+
+  .date-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+    letter-spacing: 0.4em;
+    color: rgba(201,169,110,0.6);
+    text-transform: uppercase;
+    margin-top: 2rem;
+    opacity: 0;
+    animation: riseIn 1s ease 1.4s forwards;
+  }
+
+  .scroll-hint {
+    margin-top: 4rem;
+    opacity: 0;
+    animation: riseIn 1s ease 2s forwards;
+  }
+  .scroll-hint span {
+    display: block;
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin: 0 auto;
+    animation: dropLine 2s ease infinite;
+  }
+  @keyframes dropLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── SCENE: Why You're Special ── */
+  #scene-special {
+    background: linear-gradient(135deg, #0f0608 0%, #12080d 50%, #0a0506 100%);
+    flex-direction: column;
+    gap: 4rem;
+    padding: 10vh 5vw;
+  }
+
+  .section-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    color: var(--cream);
+    text-align: center;
+    font-style: italic;
+    line-height: 1.2;
+  }
+
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .reason-card {
+    border: 1px solid rgba(201,169,110,0.15);
+    padding: 2rem;
+    position: relative;
+    background: rgba(255,255,255,0.02);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reason-card.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reason-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 2rem;
+    width: 3rem; height: 2px;
+    background: var(--gold);
+  }
+  .reason-card:hover {
+    background: rgba(232,180,184,0.05);
+    border-color: rgba(201,169,110,0.35);
+  }
+
+  .reason-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: rgba(201,169,110,0.15);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .reason-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--blush);
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+  .reason-body {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    color: rgba(253,246,238,0.6);
+    line-height: 1.7;
+  }
+
+  /* ── SCENE: Cinematic Message ── */
+  #scene-message {
+    background: var(--cream);
+    flex-direction: column;
+    padding: 12vh 5vw;
+    gap: 3rem;
+  }
+
+  .film-strip-top, .film-strip-bottom {
+    position: absolute;
+    left: 0; right: 0;
+    height: 50px;
+    background: repeating-linear-gradient(90deg, var(--charcoal) 0px, var(--charcoal) 30px, transparent 30px, transparent 50px);
+    opacity: 0.08;
+  }
+  .film-strip-top { top: 0; }
+  .film-strip-bottom { bottom: 0; }
+
+  .message-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 4vw, 2.8rem);
+    color: var(--charcoal);
+    text-align: center;
+    font-style: italic;
+    max-width: 800px;
+    line-height: 1.5;
+    position: relative;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 1s ease;
+  }
+  .message-quote.in-view { opacity: 1; transform: scale(1); }
+
+  .message-quote::before {
+    content: '\201C';
+    position: absolute;
+    top: -1.5rem; left: -1rem;
+    font-size: 6rem;
+    color: rgba(232,180,184,0.3);
+    font-family: 'Dancing Script', cursive;
+    line-height: 1;
+  }
+
+  .message-body {
+    font-family: 'Crimson Pro', serif;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--soft-brown);
+    text-align: center;
+    max-width: 600px;
+    line-height: 1.9;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.9s ease 0.3s;
+  }
+  .message-body.in-view { opacity: 1; transform: translateY(0); }
+
+  .sig {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--dusty-rose);
+    opacity: 0;
+    transition: all 0.9s ease 0.6s;
+  }
+  .sig.in-view { opacity: 1; }
+
+  /* ── SCENE: Wish ── */
+  #scene-wish {
+    background: linear-gradient(180deg, #0a0506 0%, #140b0e 100%);
+    flex-direction: column;
+    padding: 12vh 5vw;
+    gap: 3rem;
+    overflow: hidden;
+  }
+
+  .wish-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 10vw, 7rem);
+    color: var(--cream);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    text-shadow: 0 0 80px rgba(232,180,184,0.4);
+  }
+  .wish-title.in-view { opacity: 1; transform: translateY(0); }
+
+  .wish-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--gold);
+    text-align: center;
+    letter-spacing: 0.2em;
+    opacity: 0;
+    transition: all 1s ease 0.4s;
+  }
+  .wish-subtitle.in-view { opacity: 1; }
+
+  /* Candles animation */
+  .candles-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-end;
+    opacity: 0;
+    transition: all 1s ease 0.6s;
+  }
+  .candles-row.in-view { opacity: 1; }
+
+  .candle-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .flame {
+    width: 14px;
+    height: 22px;
+    background: radial-gradient(ellipse at 50% 80%, #fff5c0, #ffb347 50%, rgba(255,100,0,0) 100%);
+    border-radius: 50% 50% 30% 30%;
+    animation: flicker 1.5s ease-in-out infinite alternate;
+    position: relative;
+  }
+  .flame::after {
+    content: '';
+    position: absolute;
+    top: 5px; left: 4px;
+    width: 6px; height: 10px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 50%;
+    filter: blur(2px);
+  }
+  @keyframes flicker {
+    0% { transform: scaleX(1) scaleY(1) rotate(-2deg); }
+    25% { transform: scaleX(0.9) scaleY(1.05) rotate(1deg); }
+    50% { transform: scaleX(1.05) scaleY(0.95) rotate(-1deg); }
+    75% { transform: scaleX(0.95) scaleY(1.1) rotate(2deg); }
+    100% { transform: scaleX(1) scaleY(1) rotate(0deg); }
+  }
+
+  .candle-body {
+    width: 16px;
+    background: linear-gradient(to right, var(--blush), #f5d0d3, var(--blush));
+    border-radius: 2px 2px 0 0;
+  }
+
+  .drip {
+    width: 8px;
+    height: 12px;
+    background: var(--blush);
+    border-radius: 0 0 50% 50%;
+    margin-top: -4px;
+    margin-left: 2px;
+  }
+
+  /* ── SCENE: Outro ── */
+  #scene-outro {
+    background: #0a0506;
+    min-height: 50vh;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 8vh 5vw;
+  }
+
+  .outro-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    color: rgba(201,169,110,0.5);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .heart-finale {
+    font-size: 3rem;
+    animation: heartbeat 1.2s ease infinite;
+    display: inline-block;
+    filter: drop-shadow(0 0 20px rgba(232,180,184,0.6));
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14% { transform: scale(1.2); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.15); }
+    70% { transform: scale(1); }
+  }
+
+  .replay-btn {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(232,180,184,0.4);
+    background: none;
+    border: 1px solid rgba(232,180,184,0.2);
+    padding: 0.8rem 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+  }
+  .replay-btn:hover {
+    color: var(--blush);
+    border-color: var(--blush);
+    background: rgba(232,180,184,0.05);
+  }
+
+  /* Confetti canvas */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+
+  /* floating hearts on hero */
+  .float-heart {
+    position: absolute;
+    font-size: 1rem;
+    animation: floatHeart linear infinite;
+    opacity: 0;
+    pointer-events: none;
+  }
+  @keyframes floatHeart {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-80vh) scale(0.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- Cinematic letterbox -->
+<div class="letterbox-top"></div>
+<div class="letterbox-bottom"></div>
+
+<!-- Confetti canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ── INTRO SCENE ── -->
+<div id="scene-intro">
+  <p class="knock-text">Knock knock...</p>
+  <p class="knock-text-2" style="margin-top:1.5rem">Someone special has a birthday today...</p>
+  <p class="knock-text-3" style="margin-top:2rem">It's Manu ✨</p>
+  <p class="intro-skip" onclick="skipIntro()">Tap to enter &nbsp;↓</p>
+</div>
+
+<!-- ── MAIN ── -->
+<div id="main">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="film-grain"></div>
+    <div class="vignette"></div>
+
+    <!-- Petals -->
+    <div id="petals"></div>
+    <!-- Hearts -->
+    <div id="hearts"></div>
+
+    <div class="hero-content">
+      <p class="from-label">A cinematic birthday for</p>
+      <h1 class="main-name">Manu</h1>
+      <p class="tagline">The one who makes every moment feel like a film scene</p>
+      <p class="date-line">May · 2026 · With all my heart</p>
+      <div class="scroll-hint"><span></span></div>
+    </div>
+  </section>
+
+  <!-- WHY YOU'RE SPECIAL -->
+  <section id="scene-special">
+    <p class="section-eyebrow">A few things I know</p>
+    <h2 class="section-title">Why Manu is unforgettable</h2>
+    <div class="reasons-grid">
+      <div class="reason-card">
+        <div class="reason-num">01</div>
+        <div class="reason-title">Your smile</div>
+        <div class="reason-body">It doesn't just light up a room — it rewrites the whole atmosphere. One look and the world feels a little less heavy.</div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-num">02</div>
+        <div class="reason-title">Your strength</div>
+        <div class="reason-body">You carry so much with such quiet grace. The way you handle life's storms without losing who you are — that's rare and beautiful.</div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-num">03</div>
+        <div class="reason-title">Your heart</div>
+        <div class="reason-body">The kindness you give so freely, the way you love without conditions — you make the people around you feel seen and safe.</div>
+      </div>
+      <div class="reason-card">
+        <div class="reason-num">04</div>
+        <div class="reason-title">Just being you</div>
+        <div class="reason-body">There is no one in this world quite like you, Manu. And that alone is worth celebrating every single day.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CINEMATIC MESSAGE -->
+  <section id="scene-message">
+    <div class="film-strip-top"></div>
+    <div class="film-strip-bottom"></div>
+
+    <p class="message-quote">
+      "In the story of my life, you are the scene I replay the most."
+    </p>
+    <p class="message-body">
+      Today is not just another day on the calendar. Today is the day the universe decided to bring you into existence — and I am so endlessly grateful it did.<br><br>
+      Happy Birthday, Manu. May this year be as warm, as beautiful, and as extraordinary as you are.
+    </p>
+    <p class="sig">— Always yours 💗💋😽 </p>
+  </section>
+
+  <!-- WISH + CANDLES -->
+  <section id="scene-wish">
+    <h2 class="wish-title">Happy Birthday!</h2>
+    <p class="wish-subtitle">Make a wish, Manu</p>
+    <div class="candles-row" id="candles"></div>
+    <p style="font-family:'Cormorant Garamond',serif; color:rgba(201,169,110,0.5); font-size:0.8rem; letter-spacing:0.3em; text-transform:uppercase; margin-top:1rem;">Click the candles to blow them out</p>
+  </section>
+
+  <!-- OUTRO -->
+  <section id="scene-outro">
+    <div class="heart-finale"💗></div>
+    <p class="outro-text">This was made just for you</p>
+    <p style="font-family:'Dancing Script',cursive; font-size:2.5rem; color:var(--blush); text-align:center;">Manu, you are loved.</p>
+    <p class="outro-text" style="margin-top:1rem;">Every single day.</p>
+    <button class="replay-btn" onclick="location.reload()">Watch Again</button>
+  </section>
+
+</div>
+
+<script>
+// ── Cursor ──
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+let mx = 0, my = 0, tx = 0, ty = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+setInterval(() => {
+  tx += (mx - tx) * 0.12;
+  ty += (my - ty) * 0.12;
+  trail.style.left = tx + 'px';
+  trail.style.top = ty + 'px';
+}, 16);
+
+// ── Intro ──
+let introGone = false;
+function skipIntro() {
+  if (introGone) return;
+  introGone = true;
+  const intro = document.getElementById('scene-intro');
+  intro.style.transition = 'opacity 1s ease';
+  intro.style.opacity = '0';
+  setTimeout(() => {
+    intro.style.display = 'none';
+    document.getElementById('main').classList.add('visible');
+    spawnPetals();
+    spawnHearts();
+    fireConfetti();
+  }, 1000);
+}
+setTimeout(skipIntro, 8000);
+
+// ── Petals ──
+function spawnPetals() {
+  const container = document.getElementById('petals');
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.width = (4 + Math.random() * 8) + 'px';
+    p.style.height = (7 + Math.random() * 12) + 'px';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.opacity = 0.1 + Math.random() * 0.2;
+    container.appendChild(p);
+  }
+}
+
+// ── Floating hearts ──
+function spawnHearts() {
+  const container = document.getElementById('hearts');
+  const emojis = ['💗','✨','💫','🌸','💕'];
+  for (let i = 0; i < 12; i++) {
+    const h = document.createElement('div');
+    h.className = 'float-heart';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.bottom = '-5vh';
+    h.style.animationDuration = (12 + Math.random() * 10) + 's';
+    h.style.animationDelay = (Math.random() * 15) + 's';
+    h.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+    container.appendChild(h);
+  }
+}
+
+// ── Scroll reveals ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('in-view');
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.reason-card, .message-quote, .message-body, .sig, .wish-title, .wish-subtitle, .candles-row').forEach(el => observer.observe(el));
+
+// ── Candles ──
+const heights = [60, 80, 55, 75, 65, 70, 50];
+const candleContainer = document.getElementById('candles');
+heights.forEach((h, i) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'candle-wrap';
+  wrap.innerHTML = `
+    <div class="flame" id="flame-${i}"></div>
+    <div class="candle-body" style="height:${h}px"></div>
+    <div class="drip"></div>
+  `;
+  wrap.addEventListener('click', () => blowCandle(i));
+  candleContainer.appendChild(wrap);
+});
+
+let blown = 0;
+function blowCandle(i) {
+  const flame = document.getElementById(`flame-${i}`);
+  if (!flame || flame.style.visibility === 'hidden') return;
+  flame.style.transition = 'opacity 0.5s';
+  flame.style.opacity = '0';
+  setTimeout(() => flame.style.visibility = 'hidden', 500);
+  blown++;
+  if (blown === heights.length) {
+    setTimeout(fireConfetti, 300);
+  }
+}
+
+// ── Confetti ──
+function fireConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  canvas.style.opacity = '1';
+
+  const colors = ['#e8b4b8','#c9a96e','#fdf6ee','#c9848a','#7a3b4a','#f5e0c3'];
+  const pieces = Array.from({ length: 120 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    w: 6 + Math.random() * 8,
+    h: 3 + Math.random() * 5,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    rotation: Math.random() * 360,
+    speed: 2 + Math.random() * 3,
+    drift: (Math.random() - 0.5) * 2,
+    spin: (Math.random() - 0.5) * 5
+  }));
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.y += p.speed;
+      p.x += p.drift;
+      p.rotation += p.spin;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 180) requestAnimationFrame(draw);
+    else {
+      canvas.style.opacity = '0';
+      setTimeout(() => ctx.clearRect(0,0,canvas.width,canvas.height), 500);
+    }
+  }
+  draw();
+}
+</script>
+</body>
+</html>
